@@ -1,0 +1,23 @@
+{
+  "name": "Fitness Challenge",
+  "short_name": "Fitness Challenge",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f1",
+  "theme_color": "#14251f",
+  "description": "An ongoing personal fitness challenge with optional 16-week campaigns, nutrition goals, workouts, and food tracking.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

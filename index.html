@@ -18,7 +18,7 @@ header{background:rgba(20,37,31,.88);backdrop-filter:blur(8px);-webkit-backdrop-
 h1{font-size:26px;line-height:1.12;margin:14px 0 6px;letter-spacing:-.04em}.sub{color:#c6d4cc;font-size:13px}
 main{max-width:720px;margin:0 auto;padding:128px 16px 16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-2px}
-.card{background:rgba(255,255,255,.68);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid rgba(255,255,255,.48);border-radius:17px;padding:15px;box-shadow:var(--shadow);margin-bottom:12px}
+.card{background:rgba(255,255,255,.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.32);border-radius:17px;padding:15px;box-shadow:var(--shadow);margin-bottom:12px}
 .metric .label,.eyebrow{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.08em;text-transform:uppercase}
 .metric strong{display:block;font-size:27px;letter-spacing:-.04em;margin:5px 0 2px}
 .metric small{color:var(--muted);font-size:12px}
@@ -30,13 +30,13 @@ button,input,select{font:inherit}button{border:0;border-radius:12px;padding:12px
 button.secondary{background:#edf2ee;color:var(--ink)}button.ghost{background:transparent;color:var(--green);padding:8px}button.danger{background:var(--red2);color:var(--red)}
 button:disabled{opacity:.45;cursor:not-allowed}
 label{display:block;font-size:12px;font-weight:750;color:#536259;margin:12px 0 6px}
-input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.82);color:var(--ink);outline:none}
+input,select{width:100%;padding:12px;border:1px solid rgba(227,233,227,.72);border-radius:11px;background:rgba(255,255,255,.68);color:var(--ink);outline:none}
 input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #1b76551a}
 .fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(255,255,255,.76);backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(255,255,255,.58);backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
 .tabs button{background:transparent;color:#7b8981;padding:7px 3px;font-size:10px;display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .tabs button.active{color:var(--green)}.tabicon{font-size:19px;line-height:1}
-.view{display:none}.view.active{display:block}
+.view{display:none}.view.active{display:block}[hidden]{display:none!important}
 .daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .day{padding:8px 0;border-radius:9px;background:#edf1ed;color:#5d6b62;font-size:12px;font-weight:750}
 .day.done{background:var(--green);color:white}.day.cheat{background:#d99a3e;color:#fff}.day.missed{background:#f4d8d5;color:#9e3e37}.day.selected{outline:3px solid #243b30;outline-offset:1px}
@@ -109,9 +109,10 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
       <label for="daySelect">Choose a challenge day</label><select id="daySelect" onchange="loadDay()"></select>
       <p class="tiny" id="checkDate"></p>
       <div class="fieldrow">
-        <div><label for="calories">Calories consumed</label><input id="calories" type="number" min="0" step="1" placeholder="e.g. 1950"></div>
+        <div id="checkCaloriesGroup"><label for="calories">Calories consumed</label><input id="calories" type="number" min="0" step="1" placeholder="e.g. 1950"></div>
         <div><label for="minutes">Exercise minutes</label><input id="minutes" type="number" min="0" step="1" placeholder="e.g. 30"></div>
-        <div><label for="checkProtein">Protein (g)</label><input id="checkProtein" type="number" min="0" step="1" placeholder="e.g. 140"></div><div><label for="fastingHours">Fasting hours</label><input id="fastingHours" type="number" min="0" max="24" step="0.5" placeholder="e.g. 16"></div>
+        <div id="checkProteinGroup"><label for="checkProtein">Protein (g)</label><input id="checkProtein" type="number" min="0" step="1" placeholder="e.g. 140"></div>
+        <div id="checkFastingGroup"><label for="fastingHours">Fasting hours</label><input id="fastingHours" type="number" min="0" max="24" step="0.5" placeholder="e.g. 16"></div>
       </div>
       <div class="cheatbox">
         <input type="checkbox" id="cheat">
@@ -123,7 +124,9 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
     </div>
     <div class="card">
       <h2 class="section-title">Daily standards</h2>
-      <div class="row tiny"><span>Calories</span><strong id="calorieStandard">Set your goal in Settings</strong></div><hr>
+      <div class="row tiny" id="standardCaloriesRow"><span>Calories</span><strong id="calorieStandard">Set your goal in Settings</strong></div><hr id="standardCaloriesDivider">
+      <div class="row tiny" id="standardProteinRow" hidden><span>Protein</span><strong id="proteinStandard"></strong></div><hr id="standardProteinDivider" hidden>
+      <div class="row tiny" id="standardFastingRow" hidden><span>Fasting</span><strong id="fastingStandard"></strong></div><hr id="standardFastingDivider" hidden>
       <div class="row tiny"><span>Exercise</span><strong>30+ minutes</strong></div><hr>
       <div class="row tiny"><span>Cheat days</span><strong>21 total, both goals waived</strong></div>
     </div>
@@ -266,7 +269,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
       <label for="startDate">Challenge start date</label><input id="startDate" type="date">
       <label for="challengeMode">Challenge format</label><select id="challengeMode"><option value="ongoing">Ongoing — no end date</option><option value="campaign">16-week campaign (112 days)</option></select>
       <label for="nutritionMode">Nutrition tracking</label><select id="nutritionMode" onchange="updateNutritionSettingsFields()"><option value="calories">Calories</option><option value="protein">Protein</option><option value="fasting">Intermittent fasting</option><option value="caloriesProtein">Calories + protein</option><option value="caloriesFasting">Calories + fasting</option><option value="proteinFasting">Protein + fasting</option><option value="all">Calories + protein + fasting</option><option value="none">No nutrition tracking</option></select>
-      <div class="fieldrow"><div><label for="goal">Daily calorie limit</label><input id="goal" type="number" min="1" step="1" placeholder="e.g. 2000"></div><div><label for="proteinGoal">Daily protein target (g)</label><input id="proteinGoal" type="number" min="1" step="1" placeholder="e.g. 140"></div></div>
+      <div class="fieldrow"><div id="calorieGoalGroup"><label for="goal">Daily calorie limit</label><input id="goal" type="number" min="1" step="1" placeholder="e.g. 2000"></div><div id="proteinGoalGroup"><label for="proteinGoal">Daily protein target (g)</label><input id="proteinGoal" type="number" min="1" step="1" placeholder="e.g. 140"></div></div>
       <div id="fastingGoalGroup"><label for="fastingGoal">Fasting target (hours)</label><input id="fastingGoal" type="number" min="1" max="24" step="0.5" placeholder="e.g. 16"><p class="tiny">Only needed when intermittent fasting is included in your nutrition tracking mode.</p></div>
       <label for="unit">Measurement unit</label><select id="unit"><option value="in">Inches</option><option value="cm">Centimeters</option></select>
       <button style="width:100%;margin-top:15px" onclick="saveSettings()">Save settings</button>
@@ -407,7 +410,8 @@ const workoutLibrary=[
 function renderWorkouts(){let host=document.getElementById('workoutSuggestions');if(!host)return;let level=document.getElementById('workoutLevel').value,type=document.getElementById('workoutType').value;host.innerHTML='';workoutLibrary.filter(w=>w.level===level&&(type==='all'||w.type===type)).forEach(w=>{let c=document.createElement('div');c.style.cssText='padding:12px 0;border-bottom:1px solid var(--line)';c.innerHTML=`<div class="row"><strong>${w.title}</strong><span class="pill">${w.type}</span></div><div class="tiny" style="margin:4px 0">30 minutes · ${w.equipment}</div><p class="tiny" style="line-height:1.5">${w.steps}</p><button class="secondary" style="width:100%" onclick="markWorkoutComplete('${w.title.replace(/'/g, '')}')">Mark 30-minute workout complete</button>`;host.appendChild(c)});if(!host.children.length)host.innerHTML='<div class="empty">No workout found for that combination.</div>'}
 function markWorkoutComplete(title){let n=dayNumberToday(),l=data.logs[n]||{calories:null,exercise:0,cheat:false,meals:[]};l.exercise=Math.max(30,Number(l.exercise)||0);l.workoutTitle=title;data.logs[n]=l;persist();alert('Workout marked complete for today. Add any other exercise minutes in your daily check-in.')}
 function saveMeasurements(){data.startWaist=document.getElementById('startWaist').value;data.endWaist=document.getElementById('endWaist').value;persist();document.getElementById('measurementMessage').textContent='Measurements saved.'}
-function updateNutritionSettingsFields(){const mode=document.getElementById('nutritionMode').value;const active=['fasting','caloriesFasting','proteinFasting','all'].includes(mode);const group=document.getElementById('fastingGoalGroup');const input=document.getElementById('fastingGoal');group.hidden=!active;input.required=active;input.disabled=!active;}
+function nutritionFlags(mode=data.nutritionMode||'calories'){return{cal:['calories','caloriesProtein','caloriesFasting','all'].includes(mode),protein:['protein','caloriesProtein','proteinFasting','all'].includes(mode),fasting:['fasting','caloriesFasting','proteinFasting','all'].includes(mode)}}
+function updateNutritionSettingsFields(){const mode=document.getElementById('nutritionMode').value,flags=nutritionFlags(mode);[['calorieGoalGroup',flags.cal],['proteinGoalGroup',flags.protein],['fastingGoalGroup',flags.fasting],['checkCaloriesGroup',flags.cal],['checkProteinGroup',flags.protein],['checkFastingGroup',flags.fasting]].forEach(([id,on])=>{const el=document.getElementById(id);if(el)el.hidden=!on});document.getElementById('goal').disabled=!flags.cal;document.getElementById('proteinGoal').disabled=!flags.protein;document.getElementById('fastingGoal').disabled=!flags.fasting;document.getElementById('goal').required=flags.cal;document.getElementById('proteinGoal').required=flags.protein;document.getElementById('fastingGoal').required=flags.fasting;document.getElementById('standardCaloriesRow').hidden=!flags.cal;document.getElementById('standardCaloriesDivider').hidden=!flags.cal;document.getElementById('standardProteinRow').hidden=!flags.protein;document.getElementById('standardProteinDivider').hidden=!flags.protein;document.getElementById('standardFastingRow').hidden=!flags.fasting;document.getElementById('standardFastingDivider').hidden=!flags.fasting;document.getElementById('proteinStandard').textContent=(data.proteinGoal||0)+' g';document.getElementById('fastingStandard').textContent=(data.fastingGoal||0)+' hours';const rule=document.getElementById('ruleCalories')?.parentElement;if(rule)rule.hidden=!flags.cal;}
 function saveSettings(){let d=document.getElementById('startDate').value,g=Number(document.getElementById('goal').value),mode=document.getElementById('nutritionMode').value;if(!d){alert('Enter a valid start date.');return}if(['calories','caloriesProtein','caloriesFasting','all'].includes(mode)&&g<=0){alert('Enter a daily calorie limit for the selected tracking mode.');return}if(['protein','caloriesProtein','proteinFasting','all'].includes(mode)&&Number(document.getElementById('proteinGoal').value)<=0){alert('Enter a daily protein target for the selected tracking mode.');return}if(['fasting','caloriesFasting','proteinFasting','all'].includes(mode)&&Number(document.getElementById('fastingGoal').value)<=0){alert('Enter a fasting target for the selected tracking mode.');return}data.startDate=d;data.goal=g||0;data.proteinGoal=Number(document.getElementById('proteinGoal').value)||0;data.fastingGoal=Number(document.getElementById('fastingGoal').value)||0;data.nutritionMode=mode;data.challengeMode=document.getElementById('challengeMode').value;data.unit=document.getElementById('unit').value;persist();setupDaySelect();setupFoodDay();loadDay();renderCalendar();document.getElementById('settingsMessage').textContent='Settings saved.'}
 function renderProgress(){let logs=Object.entries(data.logs),success=logs.filter(([n,x])=>isSuccess(x)).length,cheats=cheatCount(),mins=logs.reduce((s,[n,x])=>s+(Number(x.exercise)||0),0),cal=logs.filter(([n,x])=>!x.cheat&&x.calories!==null&&x.calories!==undefined).map(([n,x])=>Number(x.calories));document.getElementById('summarySuccess').textContent=success;document.getElementById('summaryCheats').textContent=cheats;document.getElementById('summaryMinutes').textContent=fmt(mins);document.getElementById('summaryCalories').textContent=cal.length?fmt(Math.round(cal.reduce((a,b)=>a+b,0)/cal.length)):'—';
  let host=document.getElementById('weeklySummary');host.innerHTML='';for(let w=0;w<Math.ceil(maxDay()/7);w++){let ns=Array.from({length:7},(_,i)=>data.logs[w*7+i+1]).filter(Boolean),ok=ns.filter(isSuccess).length,used=ns.filter(x=>x.cheat).length;let div=document.createElement('div');div.style.margin='12px 0';div.innerHTML=`<div class="row tiny"><strong>Week ${w+1}</strong><span>${ok} successful · ${used} cheat</span></div><div class="progress-track"><div class="progress-fill" style="width:${ok/7*100}%"></div></div>`;host.appendChild(div)}

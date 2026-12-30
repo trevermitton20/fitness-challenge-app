@@ -58,6 +58,22 @@ canvas{width:100%;height:180px;display:block}
 hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 .empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
 @media(min-width:600px){header{padding-left:max(24px,calc((100% - 680px)/2));padding-right:max(24px,calc((100% - 680px)/2))}.grid{grid-template-columns:repeat(4,1fr)}}
+
+/* High-contrast translucent glass panels */
+body{font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.28)}
+header{background:rgba(7,20,16,.18);border:1px solid rgba(255,255,255,.38);border-top:0;border-radius:0 0 15px 15px;text-shadow:0 2px 4px rgba(0,0,0,.65)}
+header h1,.topline,.sub{font-weight:800;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.8)}
+.card,.measure,.callout,.cheatbox,.tabs,.day,.pill{background:rgba(7,20,16,.30)!important;border:1px solid rgba(255,255,255,.42)!important;box-shadow:0 3px 14px rgba(0,0,0,.16)}
+.card,.card p,.card span,.card div,.card h2,.card h3,.card strong,.measure,.measure strong,.callout,.cheatbox,.section-title,.metric strong,.metric .label,.eyebrow,.metric small,.tiny,.muted,.notice,.weekhead,.status{color:#fff!important;font-weight:750;text-shadow:0 1px 3px rgba(0,0,0,.72)}
+.metric strong,.measure strong,.section-title{font-weight:850}
+.card label,.cheatbox label{color:#fff;font-weight:850;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.day{color:#fff;font-weight:850;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.day.done{background:rgba(27,118,85,.78)!important}.day.cheat{background:rgba(184,117,29,.78)!important}.day.missed{background:rgba(184,77,69,.78)!important}
+.pill{color:#fff;font-weight:850}
+.tabs{background:rgba(7,20,16,.48)!important;border:1px solid rgba(255,255,255,.42)!important;border-bottom:0!important}
+.tabs button,.tabs button.active{color:#fff;font-weight:850;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.table td{border-bottom:1px solid rgba(255,255,255,.28)}
+.progress-track{background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.3)}
 </style>
 </head>
 <body>

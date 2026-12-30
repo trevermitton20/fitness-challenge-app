@@ -12,13 +12,13 @@
 <title>Fitness Challenge</title>
 <style>
 :root{--bg:#f3f5f1;--card:#fff;--ink:#18241f;--muted:#718078;--line:#e3e9e3;--green:#1b7655;--green2:#e4f2eb;--amber:#b8751d;--amber2:#fff2dc;--red:#b84d45;--red2:#fce9e7;--navy:#14251f;--shadow:0 8px 28px rgba(22,43,32,.07)}
-*{box-sizing:border-box}body{margin:0;background-color:#e9eeea;background-image:linear-gradient(rgba(239,244,240,.14),rgba(239,244,240,.20)),url("challenge-background.jpg");background-position:center 150px;background-size:100% auto;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-header{background:rgba(20,37,31,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 24px 24px}
+*{box-sizing:border-box}body{margin:0;background-color:#e9eeea;background-image:linear-gradient(rgba(239,244,240,.14),rgba(239,244,240,.20)),url("challenge-background.jpg");background-position:center 112px;background-size:100% auto;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{background:rgba(20,37,31,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 24px 24px}
 .topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9cec2;font-weight:700}
 h1{font-size:26px;line-height:1.12;margin:14px 0 6px;letter-spacing:-.04em}.sub{color:#c6d4cc;font-size:13px}
 main{max-width:720px;margin:0 auto;padding:128px 16px 16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-2px}
-.card{background:rgba(255,255,255,.30);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.20);border-radius:17px;padding:15px;box-shadow:var(--shadow);margin-bottom:12px}
+.card{background:rgba(255,255,255,.18);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.12);border-radius:17px;padding:15px;box-shadow:var(--shadow);margin-bottom:12px}
 .metric .label,.eyebrow{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.08em;text-transform:uppercase}
 .metric strong{display:block;font-size:27px;letter-spacing:-.04em;margin:5px 0 2px}
 .metric small{color:var(--muted);font-size:12px}
@@ -30,10 +30,10 @@ button,input,select{font:inherit}button{border:0;border-radius:12px;padding:12px
 button.secondary{background:#edf2ee;color:var(--ink)}button.ghost{background:transparent;color:var(--green);padding:8px}button.danger{background:var(--red2);color:var(--red)}
 button:disabled{opacity:.45;cursor:not-allowed}
 label{display:block;font-size:12px;font-weight:750;color:#536259;margin:12px 0 6px}
-input,select{width:100%;padding:12px;border:1px solid rgba(227,233,227,.72);border-radius:11px;background:rgba(255,255,255,.68);color:var(--ink);outline:none}
+input,select{width:100%;padding:12px;border:1px solid rgba(227,233,227,.72);border-radius:11px;background:rgba(255,255,255,.55);color:var(--ink);outline:none}
 input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #1b76551a}
 .fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(255,255,255,.38);backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(255,255,255,.22);backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
 .tabs button{background:transparent;color:#7b8981;padding:7px 3px;font-size:10px;display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .tabs button.active{color:var(--green)}.tabicon{font-size:19px;line-height:1}
 .view{display:none}.view.active{display:block}[hidden]{display:none!important}
@@ -43,11 +43,11 @@ input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #1b76551
 .week{margin-bottom:16px}.weekhead{font-size:12px;font-weight:800;color:#637168;margin-bottom:7px;display:flex;justify-content:space-between}
 .pill{font-size:11px;border-radius:20px;padding:5px 8px;background:#edf2ee;color:#56665c;font-weight:750}
 .status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:750}
-.callout{padding:12px;border-radius:12px;background:rgba(228,242,235,.48);color:#245b43;font-size:13px;line-height:1.45}
-.cheatbox{display:flex;gap:10px;align-items:flex-start;background:rgba(255,242,220,.50);border:1px solid rgba(240,216,174,.48);padding:13px;border-radius:13px;margin:12px 0}
+.callout{padding:12px;border-radius:12px;background:rgba(228,242,235,.32);color:#245b43;font-size:13px;line-height:1.45}
+.cheatbox{display:flex;gap:10px;align-items:flex-start;background:rgba(255,242,220,.32);border:1px solid rgba(240,216,174,.30);padding:13px;border-radius:13px;margin:12px 0}
 .cheatbox input{width:20px;height:20px;margin:0;accent-color:var(--amber)}
 .measuregrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.measure{background:rgba(245,247,244,.48);border-radius:13px;padding:12px}
+.measure{background:rgba(245,247,244,.30);border-radius:13px;padding:12px}
 .measure strong{font-size:24px;display:block;margin:6px 0}
 .table{width:100%;border-collapse:collapse;font-size:13px}.table td{padding:9px 4px;border-bottom:1px solid var(--line)}
 canvas{width:100%;height:180px;display:block}

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14251f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fitness Challenge">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Fitness Challenge</title>
+<style>
+:root{--bg:#f3f5f1;--card:#fff;--ink:#18241f;--muted:#718078;--line:#e3e9e3;--green:#1b7655;--green2:#e4f2eb;--amber:#b8751d;--amber2:#fff2dc;--red:#b84d45;--red2:#fce9e7;--navy:#14251f;--shadow:0 8px 28px rgba(22,43,32,.07)}
+*{box-sizing:border-box}body{margin:0;background-color:#e9eeea;background-image:linear-gradient(rgba(239,244,240,.14),rgba(239,244,240,.20)),url("challenge-background.jpg");background-position:center 112px;background-size:100% auto;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{background:rgba(20,37,31,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 24px 24px}
+.topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9cec2;font-weight:700}
+h1{font-size:26px;line-height:1.12;margin:14px 0 6px;letter-spacing:-.04em}.sub{color:#c6d4cc;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-2px}
+.card{background:rgba(255,255,255,.91);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.72);border-radius:17px;padding:15px;box-shadow:var(--shadow);margin-bottom:12px}
+.metric .label,.eyebrow{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.metric strong{display:block;font-size:27px;letter-spacing:-.04em;margin:5px 0 2px}
+.metric small{color:var(--muted);font-size:12px}
+.section-title{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 0 13px}
+.progress-track{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:9px 0 5px}.progress-fill{height:100%;background:var(--green);border-radius:20px;width:0;transition:width .2s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+button,input,select{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;background:var(--green);color:white;font-weight:750;cursor:pointer}
+button.secondary{background:#edf2ee;color:var(--ink)}button.ghost{background:transparent;color:var(--green);padding:8px}button.danger{background:var(--red2);color:var(--red)}
+button:disabled{opacity:.45;cursor:not-allowed}
+label{display:block;font-size:12px;font-weight:750;color:#536259;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #1b76551a}
+.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(255,255,255,.9);backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+.tabs button{background:transparent;color:#7b8981;padding:7px 3px;font-size:10px;display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.tabs button.active{color:var(--green)}.tabicon{font-size:19px;line-height:1}
+.view{display:none}.view.active{display:block}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{padding:8px 0;border-radius:9px;background:#edf1ed;color:#5d6b62;font-size:12px;font-weight:750}
+.day.done{background:var(--green);color:white}.day.cheat{background:#d99a3e;color:#fff}.day.missed{background:#f4d8d5;color:#9e3e37}.day.selected{outline:3px solid #243b30;outline-offset:1px}
+.week{margin-bottom:16px}.weekhead{font-size:12px;font-weight:800;color:#637168;margin-bottom:7px;display:flex;justify-content:space-between}
+.pill{font-size:11px;border-radius:20px;padding:5px 8px;background:#edf2ee;color:#56665c;font-weight:750}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:750}
+.callout{padding:12px;border-radius:12px;background:var(--green2);color:#245b43;font-size:13px;line-height:1.45}
+.cheatbox{display:flex;gap:10px;align-items:flex-start;background:var(--amber2);border:1px solid #f0d8ae;padding:13px;border-radius:13px;margin:12px 0}
+.cheatbox input{width:20px;height:20px;margin:0;accent-color:var(--amber)}
+.measuregrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.measure{background:#f5f7f4;border-radius:13px;padding:12px}
+.measure strong{font-size:24px;display:block;margin:6px 0}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table td{padding:9px 4px;border-bottom:1px solid var(--line)}
+canvas{width:100%;height:180px;display:block}
+.notice{font-size:12px;color:var(--muted);line-height:1.5}
+.modalback{position:fixed;inset:0;background:#10201980;z-index:10;display:none;align-items:flex-end;justify-content:center}
+.modalback.show{display:flex}.modal{background:rgba(243,245,241,.97);backdrop-filter:blur(14px);border-radius:22px 22px 0 0;width:100%;max-width:720px;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.actions{display:flex;gap:8px;margin-top:15px}.actions button{flex:1}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+@media(min-width:600px){header{padding-left:max(24px,calc((100% - 680px)/2));padding-right:max(24px,calc((100% - 680px)/2))}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><span>Personal challenge</span><span id="weekBadge">16 WEEKS</span></div>
+  <h1>Fitness Challenge</h1>
+  <div class="sub" id="dateRange">Build consistency. Track what matters.</div>
+</header>
+<main>
+  <section id="dashboard" class="view active">
+    <div class="grid">
+      <div class="card metric"><div class="label">Challenge progress</div><strong id="daysCount">0 / 112</strong><small id="progressLabel">0% logged</small></div>
+      <div class="card metric"><div class="label">Cheat days left</div><strong id="cheatsLeft">21</strong><small id="cheatsUsed">0 used</small></div>
+      <div class="card metric"><div class="label">Successful days</div><strong id="successCount">0</strong><small>All daily rules met</small></div>
+      <div class="card metric"><div class="label">Exercise minutes</div><strong id="exerciseTotal">0</strong><small>30 minutes required per regular day</small></div>
+    </div>
+    <div class="card">
+      <div class="row"><h2 class="section-title" style="margin:0">Challenge progress</h2><span class="pill" id="percentPill">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      <div class="row tiny"><span id="startLabel">Start date not set</span><span>112 days</span></div>
+    </div>
+    <div class="card">
+      <div class="row"><h2 class="section-title" style="margin:0">Waist measurement</h2><span class="pill">Inches</span></div>
+      <div class="measuregrid" style="margin-top:12px">
+        <div class="measure"><div class="eyebrow">Starting waist</div><strong id="startWaistDisplay">—</strong><span class="tiny">Day 1</span></div>
+        <div class="measure"><div class="eyebrow">Latest / ending waist</div><strong id="endWaistDisplay">—</strong><span class="tiny">Campaign end or latest measurement</span></div>
+      </div>
+      <div class="row" style="margin-top:12px"><span class="muted" style="font-size:13px">Waist change</span><strong id="waistChange">—</strong></div>
+      <button class="secondary" style="width:100%;margin-top:12px" onclick="showView('measurements')">Enter measurements</button>
+    </div>
+    <div class="card">
+      <div class="row"><h2 class="section-title" style="margin:0">Today</h2><span class="pill" id="todayStatus">Not logged</span></div>
+      <p class="tiny" id="todayDate" style="margin:8px 0 13px"></p>
+      <button style="width:100%" onclick="openToday()">Log today's check-in</button>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Challenge rules</h2>
+      <div class="row tiny" style="margin:8px 0"><span>Daily calorie limit</span><strong id="ruleCalories">Not set</strong></div>
+      <div class="row tiny" style="margin:8px 0"><span>Daily exercise</span><strong>30 minutes minimum</strong></div>
+      <div class="row tiny" style="margin:8px 0"><span>Cheat day allowance</span><strong>21 days</strong></div>
+      <div class="row tiny" style="margin:8px 0"><span>Challenge length</span><strong>16 weeks / 112 days</strong></div>
+      <button class="secondary" style="width:100%;margin-top:10px" onclick="showView('settings')">Challenge settings</button>
+    </div>
+  </section>
+
+  <section id="checkin" class="view">
+    <div class="card">
+      <div class="row"><h2 class="section-title" style="margin:0">Daily check-in</h2><span class="pill" id="checkDayPill">Day 1</span></div>
+      <label for="daySelect">Choose a challenge day</label><select id="daySelect" onchange="loadDay()"></select>
+      <p class="tiny" id="checkDate"></p>
+      <div class="fieldrow">
+        <div><label for="calories">Calories consumed</label><input id="calories" type="number" min="0" step="1" placeholder="e.g. 1950"></div>
+        <div><label for="minutes">Exercise minutes</label><input id="minutes" type="number" min="0" step="1" placeholder="e.g. 30"></div>
+        <div><label for="checkProtein">Protein (g)</label><input id="checkProtein" type="number" min="0" step="1" placeholder="e.g. 140"></div><div><label for="fastingHours">Fasting hours</label><input id="fastingHours" type="number" min="0" max="24" step="0.5" placeholder="e.g. 16"></div>
+      </div>
+      <div class="cheatbox">
+        <input type="checkbox" id="cheat">
+        <div><strong>Use a cheat day</strong><div class="tiny" style="color:#86601f;margin-top:3px">Marks the day as a rest/cheat day. Uses one of your 21 cheat days.</div></div>
+      </div>
+      <div class="callout" id="checkinHint">A regular day requires staying at or below your calorie limit and completing at least 30 minutes of exercise.</div>
+      <div class="actions"><button class="secondary" onclick="clearDay()">Clear day</button><button onclick="saveDay()">Save check-in</button></div>
+      <p class="notice" id="saveMessage" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Daily standards</h2>
+      <div class="row tiny"><span>Calories</span><strong id="calorieStandard">Set your goal in Settings</strong></div><hr>
+      <div class="row tiny"><span>Exercise</span><strong>30+ minutes</strong></div><hr>
+      <div class="row tiny"><span>Cheat days</span><strong>21 total, both goals waived</strong></div>
+    </div>
+  </section>
+
+  <section id="calendar" class="view">
+    <div class="card">
+      <div class="row"><h2 class="section-title" style="margin:0">112-day calendar</h2><span class="pill" id="calendarUsed">0 / 112 logged</span></div>
+      <p class="tiny">Tap any day to view or edit its check-in.</p>
+      <div id="calendarWeeks"></div>
+      <div class="row tiny" style="justify-content:flex-start;flex-wrap:wrap;gap:13px;margin-top:10px">
+        <span>🟩 Successful</span><span>🟨 Cheat day</span><span>🟥 Missed goal</span><span>⬜ Not logged</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="food" class="view">
+    <div class="card">
+      <div class="row"><h2 class="section-title" style="margin:0">Food diary</h2><span class="pill" id="foodDayPill">Today</span></div>
+      <label for="foodDay">Log food for challenge day</label><select id="foodDay" onchange="renderFoodDiary()"></select>
+      <div class="grid" style="margin:0">
+        <div class="metric"><div class="label">Calories eaten</div><strong id="foodCalories">0</strong><small>Daily total</small></div>
+        <div class="metric"><div class="label">Calories remaining</div><strong id="foodRemaining">—</strong><small>Against your daily target</small></div>
+        <div class="metric"><div class="label">Protein</div><strong id="foodProtein">0g</strong><small>Logged so far</small></div>
+        <div class="metric"><div class="label">Carbs / Fat</div><strong id="foodCarbsFat">0g / 0g</strong><small>Logged so far</small></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="foodProgress" style="width:0"></div></div>
+      <p class="notice">Food diary totals automatically update the calorie total on your daily challenge check-in.</p>
+    </div>
+    <div class="card">
+      <h2 class="section-title">📷 Estimate from a photo</h2>
+      <p class="tiny">Take a picture or choose a meal photo. AI will identify visible foods and estimate portions and nutrition. Review the result before adding it.</p>
+      <label for="mealPhoto">Meal photo</label><input id="mealPhoto" type="file" accept="image/*" capture="environment">
+      <div id="photoPreviewWrap" style="display:none;margin-top:10px"><img id="photoPreview" alt="Meal preview" style="width:100%;max-height:230px;object-fit:contain;border-radius:12px;background:#eef1ed"></div>
+      <label for="photoMealType">Meal</label><select id="photoMealType"><option>Breakfast</option><option>Lunch</option><option selected>Dinner</option><option>Snack</option></select>
+      <button id="analyzePhotoBtn" style="width:100%;margin-top:12px" onclick="analyzeMealPhoto()">Analyze meal photo</button>
+      <p class="notice" id="photoStatus" aria-live="polite">Photo analysis sends the selected image to the AI service configured for this app.</p>
+      <div id="photoResult" style="display:none"></div>
+    </div>
+    <div class="card">
+      <h2 class="section-title">🔎 Search food</h2>
+      <p class="tiny">Search common foods and branded products using USDA FoodData Central.</p>
+      <label for="foodSearch">Food or product name</label><input id="foodSearch" type="search" placeholder="e.g. scrambled eggs, banana, Greek yogurt" onkeydown="if(event.key==='Enter')searchFood()">
+      <button class="secondary" style="width:100%;margin-top:9px" onclick="searchFood()">Search foods</button>
+      <div id="foodSearchStatus" class="notice" aria-live="polite"></div>
+      <div id="foodResults"></div>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Add selected food</h2>
+      <div id="selectedFoodLabel" class="tiny">Choose a search result or analyze a photo first.</div>
+      <label for="foodDescription">Food / meal description</label><input id="foodDescription" placeholder="Food name">
+      <div class="fieldrow">
+        <div><label for="foodServing">Serving amount (grams)</label><input id="foodServing" type="number" min="1" step="1" value="100"></div>
+        <div><label for="foodMealType">Meal</label><select id="foodMealType"><option>Breakfast</option><option>Lunch</option><option selected>Dinner</option><option>Snack</option></select></div>
+      </div>
+      <div class="fieldrow">
+        <div><label for="foodEntryCalories">Calories</label><input id="foodEntryCalories" type="number" min="0" step="1" placeholder="0"></div>
+        <div><label for="foodEntryProtein">Protein (g)</label><input id="foodEntryProtein" type="number" min="0" step="0.1" placeholder="0"></div>
+        <div><label for="foodEntryCarbs">Carbs (g)</label><input id="foodEntryCarbs" type="number" min="0" step="0.1" placeholder="0"></div>
+        <div><label for="foodEntryFat">Fat (g)</label><input id="foodEntryFat" type="number" min="0" step="0.1" placeholder="0"></div>
+      </div>
+      <button style="width:100%;margin-top:13px" onclick="addFoodEntry()">Add to food diary</button>
+      <p class="notice">You can edit the description, serving amount, and nutrition before saving. AI and database values are estimates and may not reflect hidden ingredients, sauces, oils, or exact portions.</p>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Today's food entries</h2>
+      <div id="foodEntries"><div class="empty">No food logged yet.</div></div>
+    </div>
+  </section>
+
+  <section id="goals" class="view">
+    <div class="card">
+      <h2 class="section-title">Custom nutrition & lifestyle goals</h2>
+      <p class="tiny">Create goals that matter to you. They work independently of calorie tracking.</p>
+      <label for="newGoalName">Goal name</label><input id="newGoalName" placeholder="e.g. Eat more vegetables">
+      <div class="fieldrow">
+        <div><label for="newGoalFrequency">Frequency</label><select id="newGoalFrequency"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="once">One-time</option></select></div>
+        <div><label for="newGoalRule">Goal type</label><select id="newGoalRule"><option value="atLeast">At least</option><option value="atMost">No more than</option></select></div>
+      </div>
+      <div class="fieldrow">
+        <div><label for="newGoalTarget">Target</label><input id="newGoalTarget" type="number" min="0.1" step="0.1" value="3"></div>
+        <div><label for="newGoalUnit">Unit</label><select id="newGoalUnit"><option value="servings">servings</option><option value="g">grams</option><option value="oz">ounces</option><option value="times">times</option><option value="minutes">minutes</option><option value="pages">pages</option><option value="dollars">dollars</option><option value="glasses">glasses</option><option value="completed">completions</option></select></div>
+      </div>
+      <button style="width:100%;margin-top:13px" onclick="addCustomGoal()">Create goal</button>
+      <button class="secondary" style="width:100%;margin-top:8px" onclick="quickEatingOutGoal()">＋ Add an eating-out limit</button>
+    </div>
+    <div class="card"><h2 class="section-title">Your goals</h2><div id="customGoalsList"><div class="empty">No custom goals yet.</div></div></div>
+    <div class="card">
+      <h2 class="section-title">30-minute workout ideas</h2>
+      <p class="tiny">Choose a level and workout style for a ready-to-follow session.</p>
+      <div class="fieldrow"><div><label for="workoutLevel">Level</label><select id="workoutLevel" onchange="renderWorkouts()"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div><div><label for="workoutType">Style</label><select id="workoutType" onchange="renderWorkouts()"><option value="all">All workouts</option><option>Strength</option><option>Cardio</option><option>Flexibility</option><option>Walking</option><option>Recovery</option></select></div></div>
+      <div id="workoutSuggestions"></div>
+    </div>
+  </section>
+
+  <section id="measurements" class="view">
+    <div class="card">
+      <h2 class="section-title">Waist measurements</h2>
+      <p class="tiny">Measure at the same location and under similar conditions each time. Enter inches.</p>
+      <label for="startWaist">Starting waist — Day 1</label><input id="startWaist" type="number" min="0" step="0.1" placeholder="e.g. 38.5">
+      <label for="endWaist">Latest / campaign-ending waist</label><input id="endWaist" type="number" min="0" step="0.1" placeholder="Enter at the end of the challenge">
+      <button style="width:100%;margin-top:14px" onclick="saveMeasurements()">Save measurements</button>
+      <p class="notice" id="measurementMessage"></p>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Your result</h2>
+      <div class="measuregrid">
+        <div class="measure"><div class="eyebrow">Starting</div><strong id="measureStartResult">—</strong><span class="tiny">inches</span></div>
+        <div class="measure"><div class="eyebrow">Ending</div><strong id="measureEndResult">—</strong><span class="tiny">inches</span></div>
+      </div>
+      <div class="row" style="margin-top:14px"><span class="muted">Total waist change</span><strong id="measureDifference">—</strong></div>
+      <p class="notice">A negative change means your waist measurement decreased.</p>
+    </div>
+  </section>
+
+  <section id="progress" class="view">
+    <div class="card">
+      <h2 class="section-title">Progress summary</h2>
+      <div class="grid" style="margin:0">
+        <div class="metric"><div class="label">Successful days</div><strong id="summarySuccess">0</strong></div>
+        <div class="metric"><div class="label">Cheat days used</div><strong id="summaryCheats">0</strong></div>
+        <div class="metric"><div class="label">Exercise minutes</div><strong id="summaryMinutes">0</strong></div>
+        <div class="metric"><div class="label">Average calories</div><strong id="summaryCalories">—</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Weekly consistency</h2>
+      <div id="weeklySummary"></div>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Weekly calorie average</h2>
+      <canvas id="calorieChart" width="640" height="220"></canvas>
+      <p class="notice">Cheat days are excluded from the calorie average. Only days with calorie entries are included.</p>
+    </div>
+  </section>
+
+  <section id="settings" class="view">
+    <div class="card">
+      <h2 class="section-title">Challenge settings</h2>
+      <label for="startDate">Challenge start date</label><input id="startDate" type="date">
+      <label for="challengeMode">Challenge format</label><select id="challengeMode"><option value="ongoing">Ongoing — no end date</option><option value="campaign">16-week campaign (112 days)</option></select>
+      <label for="nutritionMode">Nutrition tracking</label><select id="nutritionMode" onchange="updateNutritionSettingsFields()"><option value="calories">Calories</option><option value="protein">Protein</option><option value="fasting">Intermittent fasting</option><option value="caloriesProtein">Calories + protein</option><option value="caloriesFasting">Calories + fasting</option><option value="proteinFasting">Protein + fasting</option><option value="all">Calories + protein + fasting</option><option value="none">No nutrition tracking</option></select>
+      <div class="fieldrow"><div><label for="goal">Daily calorie limit</label><input id="goal" type="number" min="1" step="1" placeholder="e.g. 2000"></div><div><label for="proteinGoal">Daily protein target (g)</label><input id="proteinGoal" type="number" min="1" step="1" placeholder="e.g. 140"></div></div>
+      <div id="fastingGoalGroup"><label for="fastingGoal">Fasting target (hours)</label><input id="fastingGoal" type="number" min="1" max="24" step="0.5" placeholder="e.g. 16"><p class="tiny">Only needed when intermittent fasting is included in your nutrition tracking mode.</p></div>
+      <label for="unit">Measurement unit</label><select id="unit"><option value="in">Inches</option><option value="cm">Centimeters</option></select>
+      <button style="width:100%;margin-top:15px" onclick="saveSettings()">Save settings</button>
+      <p class="notice" id="settingsMessage"></p>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Your data</h2>
+      <p class="notice">Your challenge is saved on this device. Export a backup regularly, especially before changing phones or clearing browser data.</p>
+      <div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button></div>
+      <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)">
+      <hr>
+      <button class="danger" style="width:100%" onclick="resetChallenge()">Reset all challenge data</button>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Apple Health connection</h2>
+      <p class="notice">Automatic steps, workouts, active calories, and exercise-minute sync require a native iPhone app with Apple Health permissions. This installed web app cannot directly access HealthKit. For now, record exercise minutes and mark workouts complete here.</p>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Install on iPhone</h2>
+      <p class="notice">After this app is published at a secure HTTPS web address, open that address in Safari, tap Share, then choose <strong>Add to Home Screen</strong>. Turn on “Open as Web App” if shown.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="active" data-view="dashboard" onclick="showView('dashboard')"><span class="tabicon">⌂</span>Home</button>
+  <button data-view="checkin" onclick="showView('checkin')"><span class="tabicon">✓</span>Check-in</button>
+  <button data-view="food" onclick="showView('food')"><span class="tabicon">🍽</span>Food</button>
+  <button data-view="calendar" onclick="showView('calendar')"><span class="tabicon">▦</span>Calendar</button>
+  <button data-view="goals" onclick="showView('goals')"><span class="tabicon">◎</span>Goals</button>
+  <button data-view="progress" onclick="showView('progress')"><span class="tabicon">↗</span>Progress</button>
+  <button data-view="settings" onclick="showView('settings')"><span class="tabicon">⚙</span>Settings</button>
+</nav>
+
+<script>
+const KEY='fitnessChallenge16w_v2';
+const defaults={startDate:new Date().toISOString().slice(0,10),goal:2000,proteinGoal:140,fastingGoal:16,nutritionMode:'calories',challengeMode:'ongoing',unit:'in',startWaist:'',endWaist:'',logs:{},customGoals:[],goalProgress:{}};
+let data=loadData();
+function loadData(){try{let raw=localStorage.getItem(KEY)||localStorage.getItem('fitnessChallenge16w_v1')||'{}';return {...defaults,...JSON.parse(raw)}}catch(e){return {...defaults}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function dayDate(n){const d=new Date(data.startDate+'T12:00:00');d.setDate(d.getDate()+n-1);return d}
+function dateText(d){return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
+function dayNumberToday(){const today=new Date();today.setHours(12,0,0,0);const start=new Date(data.startDate+'T12:00:00');let n=Math.max(1,Math.floor((today-start)/86400000)+1);return data.challengeMode==='campaign'?Math.min(112,n):n}
+function maxDay(){let logged=Math.max(0,...Object.keys(data.logs||{}).map(Number));return data.challengeMode==='campaign'?112:Math.max(1,dayNumberToday(),logged)}
+function cheatCount(){return Object.values(data.logs).filter(x=>x.cheat).length}
+function mealTotals(n){let meals=(data.logs[n]?.meals)||[];return meals.reduce((t,m)=>({calories:t.calories+(Number(m.calories)||0),protein:t.protein+(Number(m.protein)||0),carbs:t.carbs+(Number(m.carbs)||0),fat:t.fat+(Number(m.fat)||0)}),{calories:0,protein:0,carbs:0,fat:0})}
+function dailyCalories(n){let log=data.logs[n];if(!log)return null;return log.meals?.length?mealTotals(n).calories:log.calories}
+function isSuccess(log){if(!log)return false;if(log.cheat===true)return true;let n=Object.keys(data.logs).find(k=>data.logs[k]===log);let idx=n?Number(n):0;let c=n?dailyCalories(idx):log.calories;let mode=data.nutritionMode||'calories';let calorieOK=!['calories','caloriesProtein','caloriesFasting','all'].includes(mode)||(c!==null&&c!==undefined&&Number(c)<=Number(data.goal));let totals=n?mealTotals(idx):{protein:Number(log.protein)||0};let protein=log.meals?.length?totals.protein:Number(log.protein)||0;let proteinOK=!['protein','caloriesProtein','proteinFasting','all'].includes(mode)||protein>=Number(data.proteinGoal||0);let fastingOK=!['fasting','caloriesFasting','proteinFasting','all'].includes(mode)||Number(log.fastingHours||0)>=Number(data.fastingGoal||0);return Number(log.exercise)>=30&&calorieOK&&proteinOK&&fastingOK}
+function dayStatus(n){const x=data.logs[n];if(!x)return 'empty';if(x.cheat)return 'cheat';return isSuccess(x)?'done':'missed'}
+function fmt(n){return Number(n).toLocaleString()}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='calendar')renderCalendar();if(id==='progress')renderProgress();if(id==='goals'){renderCustomGoals();renderWorkouts()}window.scrollTo(0,0)}
+function render(){
+ const logs=Object.entries(data.logs),used=cheatCount(),success=logs.filter(([n,x])=>isSuccess(x)).length,minutes=logs.reduce((s,[n,x])=>s+(Number(x.exercise)||0),0),limit=maxDay(),pct=Math.round(logs.length/limit*100);
+ document.getElementById('daysCount').textContent=data.challengeMode==='campaign'?`${logs.length} / 112`:`${logs.length} days`;document.getElementById('progressLabel').textContent=data.challengeMode==='campaign'?`${pct}% logged`:`${logs.length} days logged · ongoing`; document.getElementById('cheatsLeft').textContent=21-used;document.getElementById('cheatsUsed').textContent=`${used} used`;document.getElementById('successCount').textContent=success;document.getElementById('exerciseTotal').textContent=fmt(minutes);document.getElementById('percentPill').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('startLabel').textContent='Started '+dateText(dayDate(1));document.getElementById('dateRange').textContent=data.challengeMode==='campaign'?dateText(dayDate(1))+' – '+dateText(dayDate(112))+' · 16-week campaign':'Ongoing since '+dateText(dayDate(1));document.getElementById('weekBadge').textContent=data.challengeMode==='campaign'?'16-WEEK CAMPAIGN':'ONGOING';document.getElementById('percentPill').textContent=data.challengeMode==='campaign'?pct+'%':`${logs.length} days`;document.getElementById('progressBar').style.width=(data.challengeMode==='campaign'?pct:Math.min(100,pct))+'%';document.getElementById('ruleCalories').textContent=['calories','caloriesProtein','caloriesFasting','all'].includes(data.nutritionMode)?(data.goal?fmt(data.goal)+' cal':'Not set'):'Not tracking';document.getElementById('calorieStandard').textContent=['calories','caloriesProtein','caloriesFasting','all'].includes(data.nutritionMode)?(data.goal?fmt(data.goal)+' calories':'Set your goal in Settings'):'Not required in selected mode';
+ document.getElementById('startWaistDisplay').textContent=data.startWaist?data.startWaist+' '+data.unit:'—';document.getElementById('endWaistDisplay').textContent=data.endWaist?data.endWaist+' '+data.unit:'—';
+ let diff=data.startWaist!==''&&data.endWaist!==''?Number(data.endWaist)-Number(data.startWaist):null;document.getElementById('waistChange').textContent=diff===null?'—':(diff>0?'+':'')+diff.toFixed(1)+' '+data.unit;
+ document.getElementById('todayDate').textContent=dateText(new Date());let td=dayNumberToday(),today=data.logs[td]||null;document.getElementById('todayStatus').textContent=today?(today.cheat?'Cheat day':isSuccess(today)?'Successful':'Goal missed'):'Not logged';
+ document.getElementById('startDate').value=data.startDate;document.getElementById('goal').value=data.goal;document.getElementById('proteinGoal').value=data.proteinGoal||140;document.getElementById('fastingGoal').value=data.fastingGoal||16;document.getElementById('nutritionMode').value=data.nutritionMode||'calories';updateNutritionSettingsFields();document.getElementById('challengeMode').value=data.challengeMode||'ongoing';document.getElementById('unit').value=data.unit;document.getElementById('startWaist').value=data.startWaist;document.getElementById('endWaist').value=data.endWaist;
+ renderCalendar();renderCustomGoals();
+}
+function openToday(){const n=dayNumberToday();document.getElementById('daySelect').value=String(n);loadDay();showView('checkin')}
+
+let selectedFood=null, photoDataUrl=null;
+function foodDayNum(){let n=Number(document.getElementById('foodDay')?.value);return n||dayNumberToday()}
+function setupFoodDay(){let s=document.getElementById('foodDay');s.innerHTML='';for(let i=1;i<=maxDay();i++){let o=document.createElement('option');o.value=i;o.textContent=`Day ${i} · ${dateText(dayDate(i))}`;s.appendChild(o)}let n=dayNumberToday();s.value=String(n)}
+function setSelectedFood(f){selectedFood=f;document.getElementById('selectedFoodLabel').textContent=`Selected: ${f.name} · values shown are for ${f.basis||'the selected portion'}`;document.getElementById('foodDescription').value=f.name;document.getElementById('foodServing').value=f.grams||100;document.getElementById('foodEntryCalories').value=Math.round(f.calories||0);document.getElementById('foodEntryProtein').value=Number(f.protein||0).toFixed(1);document.getElementById('foodEntryCarbs').value=Number(f.carbs||0).toFixed(1);document.getElementById('foodEntryFat').value=Number(f.fat||0).toFixed(1)}
+function scaleSelectedFood(){if(!selectedFood||!selectedFood.per100g)return;let g=Number(document.getElementById('foodServing').value)||0;for(let [id,key] of [['foodEntryCalories','calories'],['foodEntryProtein','protein'],['foodEntryCarbs','carbs'],['foodEntryFat','fat']])document.getElementById(id).value=(selectedFood.per100g[key]*g/100).toFixed(key==='calories'?0:1)}
+async function searchFood(){
+  const q=document.getElementById('foodSearch').value.trim();
+  if(!q)return;
+  const status=document.getElementById('foodSearchStatus');
+  const host=document.getElementById('foodResults');
+  status.textContent='Searching USDA FoodData Central…';
+  host.innerHTML='';
+  try{
+    const endpoint=new URL('/api/food-api',window.location.origin);
+    endpoint.searchParams.set('action','search');
+    endpoint.searchParams.set('q',q);
+    const response=await fetch(endpoint.toString(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
+    const raw=await response.text();
+    let result;
+    try{result=JSON.parse(raw)}catch{throw new Error('The food API returned an unreadable response (HTTP '+response.status+').')}
+    if(!response.ok)throw new Error(result.error||('Food API request failed (HTTP '+response.status+').'));
+    if(!Array.isArray(result.foods))throw new Error('The food API response did not include a foods list.');
+    if(!result.foods.length){status.textContent='No matching foods found. Try a shorter or more specific search.';return;}
+    status.textContent=result.foods.length+' results · USDA FoodData Central';
+    result.foods.forEach(f=>{
+      const b=document.createElement('button');
+      b.className='secondary';
+      b.style.cssText='display:block;width:100%;text-align:left;margin-top:8px';
+      b.innerHTML='<strong>'+escapeHtml(f.name)+'</strong><br><span class="tiny">'+escapeHtml(f.brand||f.dataType||'Food database')+' · '+Math.round(f.calories||0)+' kcal / 100g</span>';
+      b.onclick=()=>setSelectedFood({...f,grams:100,basis:'100 g'});
+      host.appendChild(b);
+    });
+  }catch(error){
+    console.error('USDA food search error:',error);
+    status.textContent='Food search error: '+(error&&error.message?error.message:'Unable to contact the food database.')+' You can still enter nutrition manually below.';
+  }
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('foodServing').addEventListener('input',scaleSelectedFood);
+document.getElementById('mealPhoto').addEventListener('change',e=>{let f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Choose an image file.');return}let reader=new FileReader();reader.onload=()=>{photoDataUrl=reader.result;document.getElementById('photoPreview').src=photoDataUrl;document.getElementById('photoPreviewWrap').style.display='block';document.getElementById('photoResult').style.display='none'};reader.readAsDataURL(f)});
+async function analyzeMealPhoto(){if(!photoDataUrl){alert('Take or choose a meal photo first.');return}let btn=document.getElementById('analyzePhotoBtn'),status=document.getElementById('photoStatus');btn.disabled=true;status.textContent='Analyzing the meal photo…';try{let r=await fetch('/api/food-api?action=photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:photoDataUrl})});let j=await r.json();if(!r.ok)throw new Error(j.error||'Photo analysis failed');let host=document.getElementById('photoResult');host.style.display='block';host.innerHTML=`<div class="callout"><strong>AI estimate — review before saving</strong><br>${escapeHtml(j.notes||'Portion and ingredient estimates may be uncertain.')}</div><div id="photoItems"></div>`;let items=j.items||[];items.forEach((f,i)=>{let div=document.createElement('div');div.style.cssText='border-bottom:1px solid var(--line);padding:10px 0';div.innerHTML=`<strong>${escapeHtml(f.name)}</strong><div class="tiny">${Math.round(f.calories||0)} kcal · ${Number(f.protein||0).toFixed(1)}g protein · ${Number(f.carbs||0).toFixed(1)}g carbs · ${Number(f.fat||0).toFixed(1)}g fat · ${Math.round(f.grams||0)}g</div>`;host.querySelector('#photoItems').appendChild(div)});let total=items.reduce((s,x)=>s+(Number(x.calories)||0),0);let protein=items.reduce((s,x)=>s+(Number(x.protein)||0),0),carbs=items.reduce((s,x)=>s+(Number(x.carbs)||0),0),fat=items.reduce((s,x)=>s+(Number(x.fat)||0),0);let add=document.createElement('button');add.style.cssText='width:100%;margin-top:12px';add.textContent=`Use estimate · ${Math.round(total)} calories`;add.onclick=()=>{setSelectedFood({name:items.map(x=>x.name).join(', '),grams:items.reduce((s,x)=>s+(Number(x.grams)||0),0),calories:total,protein,carbs,fat,basis:'AI-estimated full meal'});document.getElementById('foodMealType').value=document.getElementById('photoMealType').value;document.getElementById('foodEntryCalories').value=Math.round(total);document.getElementById('foodEntryProtein').value=protein.toFixed(1);document.getElementById('foodEntryCarbs').value=carbs.toFixed(1);document.getElementById('foodEntryFat').value=fat.toFixed(1);document.getElementById('foodServing').value=Math.round(items.reduce((s,x)=>s+(Number(x.grams)||0),0));document.getElementById('foodDescription').value=items.map(x=>x.name).join(', ');document.getElementById('selectedFoodLabel').textContent='Selected AI photo estimate. Review and add below.';document.getElementById('foodResultDummy')?.remove();document.getElementById('foodDescription').scrollIntoView({behavior:'smooth',block:'center'})};host.appendChild(add);status.textContent='Photo estimate ready. Check the identified foods and portions before adding.'}catch(e){status.textContent='Could not analyze photo: '+e.message+'. Check that the AI service is configured.'}finally{btn.disabled=false}}
+function addFoodEntry(){let n=foodDayNum(),name=document.getElementById('foodDescription').value.trim(),cal=Number(document.getElementById('foodEntryCalories').value),protein=Number(document.getElementById('foodEntryProtein').value||0),carbs=Number(document.getElementById('foodEntryCarbs').value||0),fat=Number(document.getElementById('foodEntryFat').value||0),grams=Number(document.getElementById('foodServing').value||0),meal=document.getElementById('foodMealType').value;if(!name||document.getElementById('foodEntryCalories').value===''||cal<0){alert('Enter a food description and calorie estimate.');return}if(!data.logs[n])data.logs[n]={calories:null,exercise:null,cheat:false,meals:[]};if(!Array.isArray(data.logs[n].meals))data.logs[n].meals=[];data.logs[n].meals.push({id:Date.now()+Math.random(),name,calories:cal,protein,carbs,fat,grams,meal,source:selectedFood?'database/photo/manual':'manual'});data.logs[n].calories=mealTotals(n).calories;persist();renderFoodDiary();document.getElementById('foodDescription').value='';document.getElementById('foodEntryCalories').value='';document.getElementById('foodEntryProtein').value='';document.getElementById('foodEntryCarbs').value='';document.getElementById('foodEntryFat').value='';document.getElementById('selectedFoodLabel').textContent='Entry added. Select another food or meal.';selectedFood=null}
+function removeFoodEntry(id){let n=foodDayNum(),l=data.logs[n];if(!l)return;l.meals=(l.meals||[]).filter(x=>String(x.id)!==String(id));l.calories=l.meals.length?mealTotals(n).calories:null;persist();renderFoodDiary()}
+function renderFoodDiary(){let n=foodDayNum(),l=data.logs[n]||{},t=mealTotals(n),entries=l.meals||[],remaining=Number(data.goal)-t.calories;document.getElementById('foodDayPill').textContent='Day '+n;document.getElementById('foodCalories').textContent=fmt(t.calories);document.getElementById('foodRemaining').textContent=fmt(remaining);document.getElementById('foodProtein').textContent=t.protein.toFixed(1)+'g';document.getElementById('foodCarbsFat').textContent=t.carbs.toFixed(1)+'g / '+t.fat.toFixed(1)+'g';document.getElementById('foodProgress').style.width=Math.min(100,Number(data.goal)?t.calories/Number(data.goal)*100:0)+'%';document.getElementById('foodRemaining').textContent=['calories','caloriesProtein','caloriesFasting','all'].includes(data.nutritionMode)?fmt(remaining):'Not tracking calories';let host=document.getElementById('foodEntries');host.innerHTML='';if(!entries.length){host.innerHTML='<div class="empty">No food logged for this day yet.</div>';return}entries.forEach(x=>{let div=document.createElement('div');div.className='row';div.style.cssText='padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start';let info=document.createElement('div');info.style.flex='1';info.innerHTML=`<strong>${escapeHtml(x.name)}</strong><div class="tiny">${escapeHtml(x.meal)} · ${Math.round(x.grams||0)}g · ${Math.round(x.calories)} kcal · P ${Number(x.protein||0).toFixed(1)}g</div>`;let del=document.createElement('button');del.className='ghost';del.textContent='Remove';del.onclick=()=>removeFoodEntry(x.id);div.append(info,del);host.appendChild(div)})}
+function setupDaySelect(){const s=document.getElementById('daySelect');s.innerHTML='';for(let i=1;i<=maxDay();i++){let o=document.createElement('option');o.value=i;o.textContent=`Day ${i} · ${dateText(dayDate(i))}`;s.appendChild(o)}}
+function loadDay(){let n=Number(document.getElementById('daySelect').value),x=data.logs[n]||{};document.getElementById('checkDayPill').textContent='Day '+n;document.getElementById('checkDate').textContent=dateText(dayDate(n));document.getElementById('calories').value=x.meals?.length?mealTotals(n).calories:(x.calories??'');document.getElementById('minutes').value=x.exercise??'';document.getElementById('checkProtein').value=x.protein??'';document.getElementById('fastingHours').value=x.fastingHours??'';document.getElementById('cheat').checked=!!x.cheat;document.getElementById('saveMessage').textContent='';document.getElementById('calories').readOnly=!!x.meals?.length;document.getElementById('calories').title=x.meals?.length?'Calculated from your food diary':'Enter total calories';updateHint()}
+function updateHint(){let c=document.getElementById('cheat').checked,mode=data.nutritionMode||'calories';let req=[];if(['calories','caloriesProtein','caloriesFasting','all'].includes(mode))req.push('stay at or below '+fmt(data.goal)+' calories');if(['protein','caloriesProtein','proteinFasting','all'].includes(mode))req.push('reach '+fmt(data.proteinGoal||0)+'g protein');if(['fasting','caloriesFasting','proteinFasting','all'].includes(mode))req.push('fast for '+fmt(data.fastingGoal||0)+' hours');if(mode==='none')req.push('no nutrition target');req.push('complete at least 30 minutes of exercise');document.getElementById('checkinHint').textContent=c?'Cheat day selected. This day is marked complete.':'Daily targets: '+req.join('; ')+'.'}
+function saveDay(){let n=Number(document.getElementById('daySelect').value),cal=document.getElementById('calories').value,min=document.getElementById('minutes').value,protein=document.getElementById('checkProtein').value,fasting=document.getElementById('fastingHours').value,cheat=document.getElementById('cheat').checked,old=data.logs[n]||{},mode=data.nutritionMode||'calories';let used=cheatCount()-(old.cheat?1:0);if(cheat&&used>=21){alert('You have used all 21 cheat days.');return}let needsCal=['calories','caloriesProtein','caloriesFasting','all'].includes(mode),needsProtein=['protein','caloriesProtein','proteinFasting','all'].includes(mode),needsFasting=['fasting','caloriesFasting','proteinFasting','all'].includes(mode);if(!cheat&&(min===''||(needsCal&&cal==='')||(needsProtein&&protein==='')||(needsFasting&&fasting===''))){alert('Complete the active nutrition fields and exercise minutes, or mark this as a cheat day.');return}data.logs[n]={...old,calories:old.meals?.length?mealTotals(n).calories:(cal===''?null:Number(cal)),exercise:min===''?null:Number(min),protein:protein===''?null:Number(protein),fastingHours:fasting===''?null:Number(fasting),cheat};persist();document.getElementById('saveMessage').textContent=isSuccess(data.logs[n])?'Saved — your daily goals are met.':'Saved. One or more daily goals are not yet met.'}
+function clearDay(){let n=Number(document.getElementById('daySelect').value);if(!data.logs[n])return;delete data.logs[n];persist();loadDay();document.getElementById('saveMessage').textContent='Check-in cleared.'}
+function renderCalendar(){let host=document.getElementById('calendarWeeks');if(!host)return;host.innerHTML='';for(let w=0;w<Math.ceil(maxDay()/7);w++){let wrap=document.createElement('div');wrap.className='week';let head=document.createElement('div');head.className='weekhead';head.innerHTML=`<span>WEEK ${w+1}</span><span>${w*7+1}–${w*7+7}</span>`;wrap.appendChild(head);let grid=document.createElement('div');grid.className='daygrid';for(let i=1;i<=7&&w*7+i<=maxDay();i++){let n=w*7+i,b=document.createElement('button');b.className='day '+dayStatus(n);b.textContent=n;b.title=`Day ${n}: ${dayStatus(n)}`;b.onclick=()=>{showView('checkin');document.getElementById('daySelect').value=n;loadDay()};grid.appendChild(b)}wrap.appendChild(grid);host.appendChild(wrap)}document.getElementById('calendarUsed').textContent=data.challengeMode==='campaign'?Object.keys(data.logs).length+' / 112 logged':Object.keys(data.logs).length+' days logged'}
+function periodKey(freq, date=new Date()) { const d=new Date(date); if(freq==='daily') return d.toISOString().slice(0,10); if(freq==='once') return 'once'; const jan=new Date(d.getFullYear(),0,1); const week=Math.ceil((((d-jan)/86400000)+jan.getDay()+1)/7); return `${d.getFullYear()}-W${String(week).padStart(2,'0')}`; }
+function goalCurrent(g){const key=periodKey(g.frequency);return Number(data.goalProgress?.[g.id]?.[key]||0)}
+function addCustomGoal(){const name=document.getElementById('newGoalName').value.trim(),target=Number(document.getElementById('newGoalTarget').value);if(!name||target<=0){alert('Enter a goal name and a target greater than zero.');return}let g={id:'g'+Date.now(),name,frequency:document.getElementById('newGoalFrequency').value,rule:document.getElementById('newGoalRule').value,target,unit:document.getElementById('newGoalUnit').value};data.customGoals.push(g);persist();document.getElementById('newGoalName').value='';renderCustomGoals()}
+function quickEatingOutGoal(){document.getElementById('newGoalName').value='Eating out';document.getElementById('newGoalFrequency').value='weekly';document.getElementById('newGoalRule').value='atMost';document.getElementById('newGoalTarget').value='3';document.getElementById('newGoalUnit').value='times';document.getElementById('newGoalName').focus()}
+function adjustGoal(id,delta){let g=data.customGoals.find(x=>x.id===id);if(!g)return;let key=periodKey(g.frequency);data.goalProgress=data.goalProgress||{};data.goalProgress[id]=data.goalProgress[id]||{};data.goalProgress[id][key]=Math.max(0,Number(data.goalProgress[id][key]||0)+delta);persist();renderCustomGoals()}
+function deleteGoal(id){if(!confirm('Delete this goal and its tracking history?'))return;data.customGoals=data.customGoals.filter(g=>g.id!==id);persist();renderCustomGoals()}
+function renderCustomGoals(){let host=document.getElementById('customGoalsList');if(!host)return;host.innerHTML='';if(!data.customGoals?.length){host.innerHTML='<div class="empty">No custom goals yet. Try “Eat 3 servings of vegetables daily” or “Eat out no more than 3 times per week.”</div>';return}data.customGoals.forEach(g=>{let v=goalCurrent(g),done=g.rule==='atMost'?v<=g.target:v>=g.target,card=document.createElement('div');card.style.cssText='padding:13px 0;border-bottom:1px solid var(--line)';let label=g.rule==='atMost'?'No more than':'At least';card.innerHTML=`<div class="row"><strong>${escapeHtml(g.name)}</strong><span class="pill">${done?'On track':'In progress'}</span></div><div class="tiny" style="margin:5px 0">${label} ${g.target} ${escapeHtml(g.unit)} · ${g.frequency==='once'?'One-time':g.frequency}</div><div class="row" style="margin-top:8px"><strong>${v} / ${g.target} ${escapeHtml(g.unit)}</strong><span class="tiny">${g.rule==='atMost'?Math.max(0,g.target-v)+' remaining':Math.max(0,g.target-v)+' to go'}</span></div><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,v/g.target*100)}%"></div></div><div class="actions"><button class="secondary" onclick="adjustGoal('${g.id}',-1)">− 1</button><button onclick="adjustGoal('${g.id}',1)">${g.unit==='times'?'Log one':'＋ 1'}</button><button class="ghost" onclick="deleteGoal('${g.id}')">Delete</button></div><details style="margin-top:8px"><summary class="tiny">Completion history</summary><div class="tiny" style="margin-top:7px">${Object.entries(data.goalProgress?.[g.id]||{}).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,val])=>`${escapeHtml(k)}: ${val} ${escapeHtml(g.unit)}`).join('<br>')||'No history yet.'}</div></details>`;host.appendChild(card)})}
+const workoutLibrary=[
+{type:'Strength',level:'Beginner',title:'Full-body basics',equipment:'Bodyweight',steps:'3 rounds: 10 chair squats, 8 incline push-ups, 12 glute bridges, 8 bird-dogs per side. Rest 45 seconds between rounds.'},
+{type:'Strength',level:'Intermediate',title:'Full-body strength',equipment:'Dumbbells or bodyweight',steps:'3 rounds: 12 squats, 10 push-ups, 10 reverse lunges per side, 12 rows, 30-second plank. Rest 45 seconds.'},
+{type:'Strength',level:'Advanced',title:'Strength circuit',equipment:'Dumbbells',steps:'4 rounds: 12 goblet squats, 12 push-ups, 10 split squats per side, 12 rows, 45-second plank. Rest 30–45 seconds.'},
+{type:'Cardio',level:'Beginner',title:'Low-impact intervals',equipment:'No equipment',steps:'5-minute warm-up, then 10 rounds of 1 minute brisk marching + 1 minute easy pace, finish with 5 minutes easy cooldown.'},
+{type:'Cardio',level:'Intermediate',title:'Cardio intervals',equipment:'No equipment',steps:'5-minute warm-up, 10 rounds of 40 seconds jumping jacks or step jacks + 50 seconds easy movement, 5-minute cooldown.'},
+{type:'Cardio',level:'Advanced',title:'HIIT intervals',equipment:'No equipment',steps:'5-minute warm-up, 15 rounds of 30 seconds fast mountain climbers/high knees + 30 seconds recovery, 10-minute cooldown and mobility.'},
+{type:'Flexibility',level:'Beginner',title:'Full-body mobility',equipment:'Mat optional',steps:'Spend 3 minutes each on cat-cow, child’s pose, hip-flexor stretch, hamstring stretch, thoracic rotations, and calf stretch.'},
+{type:'Flexibility',level:'Intermediate',title:'Mobility flow',equipment:'Mat optional',steps:'Flow continuously for 30 minutes: world’s greatest stretch, deep squat hold, 90/90 hip switches, downward dog, thoracic rotations, and shoulder mobility.'},
+{type:'Flexibility',level:'Advanced',title:'Deep mobility session',equipment:'Mat and strap optional',steps:'5-minute warm-up, then 4-minute blocks of hip CARs, cossack squats, hamstring flossing, thoracic bridges, and shoulder CARs; finish with breathing.'},
+{type:'Walking',level:'Beginner',title:'Easy brisk walk',equipment:'Walking shoes',steps:'5 minutes easy, 20 minutes brisk at a conversational pace, 5 minutes easy cooldown.'},
+{type:'Walking',level:'Intermediate',title:'Power walk intervals',equipment:'Walking shoes',steps:'5 minutes easy, 5 rounds of 3 minutes fast + 1 minute normal, finish with 5 minutes easy.'},
+{type:'Walking',level:'Advanced',title:'Hills or incline walk',equipment:'Hills or treadmill',steps:'5 minutes easy, 20 minutes alternating 2 minutes steep/incline and 2 minutes moderate, 5 minutes cooldown.'},
+{type:'Recovery',level:'Beginner',title:'Gentle recovery',equipment:'No equipment',steps:'10 minutes easy walking, 10 minutes gentle stretching, 10 minutes relaxed breathing and mobility.'},
+{type:'Recovery',level:'Intermediate',title:'Recovery reset',equipment:'Foam roller optional',steps:'5 minutes easy movement, 10 minutes controlled mobility, 10 minutes light foam rolling, 5 minutes breathing.'},
+{type:'Recovery',level:'Advanced',title:'Active recovery flow',equipment:'Mat optional',steps:'30 minutes of low-intensity movement: joint circles, controlled mobility, gentle yoga flow, and diaphragmatic breathing.'}
+];
+function renderWorkouts(){let host=document.getElementById('workoutSuggestions');if(!host)return;let level=document.getElementById('workoutLevel').value,type=document.getElementById('workoutType').value;host.innerHTML='';workoutLibrary.filter(w=>w.level===level&&(type==='all'||w.type===type)).forEach(w=>{let c=document.createElement('div');c.style.cssText='padding:12px 0;border-bottom:1px solid var(--line)';c.innerHTML=`<div class="row"><strong>${w.title}</strong><span class="pill">${w.type}</span></div><div class="tiny" style="margin:4px 0">30 minutes · ${w.equipment}</div><p class="tiny" style="line-height:1.5">${w.steps}</p><button class="secondary" style="width:100%" onclick="markWorkoutComplete('${w.title.replace(/'/g, '')}')">Mark 30-minute workout complete</button>`;host.appendChild(c)});if(!host.children.length)host.innerHTML='<div class="empty">No workout found for that combination.</div>'}
+function markWorkoutComplete(title){let n=dayNumberToday(),l=data.logs[n]||{calories:null,exercise:0,cheat:false,meals:[]};l.exercise=Math.max(30,Number(l.exercise)||0);l.workoutTitle=title;data.logs[n]=l;persist();alert('Workout marked complete for today. Add any other exercise minutes in your daily check-in.')}
+function saveMeasurements(){data.startWaist=document.getElementById('startWaist').value;data.endWaist=document.getElementById('endWaist').value;persist();document.getElementById('measurementMessage').textContent='Measurements saved.'}
+function updateNutritionSettingsFields(){const mode=document.getElementById('nutritionMode').value;const active=['fasting','caloriesFasting','proteinFasting','all'].includes(mode);const group=document.getElementById('fastingGoalGroup');const input=document.getElementById('fastingGoal');group.hidden=!active;input.required=active;input.disabled=!active;}
+function saveSettings(){let d=document.getElementById('startDate').value,g=Number(document.getElementById('goal').value),mode=document.getElementById('nutritionMode').value;if(!d){alert('Enter a valid start date.');return}if(['calories','caloriesProtein','caloriesFasting','all'].includes(mode)&&g<=0){alert('Enter a daily calorie limit for the selected tracking mode.');return}if(['protein','caloriesProtein','proteinFasting','all'].includes(mode)&&Number(document.getElementById('proteinGoal').value)<=0){alert('Enter a daily protein target for the selected tracking mode.');return}if(['fasting','caloriesFasting','proteinFasting','all'].includes(mode)&&Number(document.getElementById('fastingGoal').value)<=0){alert('Enter a fasting target for the selected tracking mode.');return}data.startDate=d;data.goal=g||0;data.proteinGoal=Number(document.getElementById('proteinGoal').value)||0;data.fastingGoal=Number(document.getElementById('fastingGoal').value)||0;data.nutritionMode=mode;data.challengeMode=document.getElementById('challengeMode').value;data.unit=document.getElementById('unit').value;persist();setupDaySelect();setupFoodDay();loadDay();renderCalendar();document.getElementById('settingsMessage').textContent='Settings saved.'}
+function renderProgress(){let logs=Object.entries(data.logs),success=logs.filter(([n,x])=>isSuccess(x)).length,cheats=cheatCount(),mins=logs.reduce((s,[n,x])=>s+(Number(x.exercise)||0),0),cal=logs.filter(([n,x])=>!x.cheat&&x.calories!==null&&x.calories!==undefined).map(([n,x])=>Number(x.calories));document.getElementById('summarySuccess').textContent=success;document.getElementById('summaryCheats').textContent=cheats;document.getElementById('summaryMinutes').textContent=fmt(mins);document.getElementById('summaryCalories').textContent=cal.length?fmt(Math.round(cal.reduce((a,b)=>a+b,0)/cal.length)):'—';
+ let host=document.getElementById('weeklySummary');host.innerHTML='';for(let w=0;w<Math.ceil(maxDay()/7);w++){let ns=Array.from({length:7},(_,i)=>data.logs[w*7+i+1]).filter(Boolean),ok=ns.filter(isSuccess).length,used=ns.filter(x=>x.cheat).length;let div=document.createElement('div');div.style.margin='12px 0';div.innerHTML=`<div class="row tiny"><strong>Week ${w+1}</strong><span>${ok} successful · ${used} cheat</span></div><div class="progress-track"><div class="progress-fill" style="width:${ok/7*100}%"></div></div>`;host.appendChild(div)}
+ drawChart();
+}
+function drawChart(){let c=document.getElementById('calorieChart'),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);let vals=[];for(let w=0;w<Math.ceil(maxDay()/7);w++){let a=Array.from({length:7},(_,i)=>data.logs[w*7+i+1]).filter(x=>x&&!x.cheat&&x.calories!==null&&x.calories!==undefined).map(x=>Number(x.calories));vals.push(a.length?a.reduce((x,y)=>x+y,0)/a.length:null)}let all=vals.filter(x=>x!==null),max=Math.max(Number(data.goal)||0,...all,1000)*1.15;ctx.strokeStyle='#e1e8e2';ctx.fillStyle='#718078';ctx.font='14px sans-serif';for(let i=0;i<4;i++){let y=18+i*52;ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(W-8,y);ctx.stroke();ctx.fillText(Math.round(max*(1-i/3)),2,y-4)}if(data.goal){let y=18+(1-data.goal/max)*156;ctx.strokeStyle='#bd8739';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(W-8,y);ctx.stroke();ctx.setLineDash([])}vals.forEach((v,i)=>{if(v===null)return;let x=48+i*((W-64)/Math.max(1,vals.length-1)),y=18+(1-v/max)*156;ctx.fillStyle='#1b7655';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#718078';ctx.font='10px sans-serif';ctx.fillText(i+1,x-3,205)})}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='16-week-fitness-challenge-backup.json';a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.logs||!x.startDate)throw new Error();data={...defaults,...x};persist();setupDaySelect();alert('Backup imported.')}catch(err){alert('That file does not look like a valid challenge backup.')}};r.readAsText(f);e.target.value=''}
+function resetChallenge(){if(!confirm('Permanently erase all challenge settings, measurements, and daily check-ins on this device? Export a backup first if you want to keep them.'))return;data={...defaults,startDate:new Date().toISOString().slice(0,10),logs:{}};persist();setupDaySelect();loadDay()}
+document.getElementById('cheat').addEventListener('change',updateHint);
+setupDaySelect();setupFoodDay();render();loadDay();renderFoodDiary();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

@@ -1,4 +1,4 @@
-const CACHE='fitness-challenge-v8';
+const CACHE='fitness-challenge-v9';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./challenge-background.jpg'];
 self.addEventListener('install',event=>{
   self.skipWaiting();
